@@ -205,7 +205,12 @@ nav a:active { color: #99E6C4; }
 
 /* Module 4: Parallax background */
 .parallax {
-    background-image: url("slimesgroup.jpg");
+    background-image:
+        linear-gradient(
+            rgba(255, 240, 245, 0.85),
+            rgba(255, 240, 245, 0.85)
+        ),
+        url("slimesgroup.jpg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
