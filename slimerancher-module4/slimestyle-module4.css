@@ -157,3 +157,121 @@ main {
     padding: 12px;
 }
 
+/* Module 4: Two-column page layout */
+* { box-sizing: border-box; }
+
+.page-layout {
+    width: 90%;
+    margin: 20px auto;
+    overflow: auto;
+}
+
+.page-layout main {
+    float: left;
+    width: 70%;
+}
+
+aside {
+    float: right;
+    width: 28%;
+    padding: 15px;
+    background-color: #FFF2CC;
+    border: 2px solid #993366;
+    border-radius: 16px;
+}
+
+
+/* Module 4: Navigation menu */
+nav {
+    background-color: #663366;
+    text-align: center;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 10px;
+}
+
+nav li {
+    display: inline-block;
+    margin: 8px;
+}
+
+nav a:link { color: white; }
+nav a:visited { color: #F5B8D0; }
+nav a:hover { color: #FFF2CC; }
+nav a:active { color: #99E6C4; }
+
+
+/* Module 4: Parallax background */
+.parallax {
+    background-image: url("slimesgroup.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 300px;
+    padding: 20px;
+}
+
+
+/* Module 4: CSS sprite */
+.sprite-icon {
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    background-image: url("slime-sprite.png");
+    vertical-align: middle;
+}
+
+.sprite-pink {
+    background-position: 0 0;
+}
+
+.sprite-blue {
+    background-position: -32px 0;
+}
+
+
+/* Layout for smaller screens */
+@media screen and (max-width: 700px) {
+    .page-layout main, aside {
+        float: none;
+        width: 100%;
+    }
+
+    .parallax {
+        background-attachment: scroll;
+    }
+}
+
+/* Module 4: Print styling */
+@media print {
+    nav {
+        display: none;
+    }
+
+    body, header, h1, header h1, header .highlight,
+    #favorites, aside, footer, .parallax {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+    }
+
+    .page-layout {
+        width: 100%;
+    }
+
+    .page-layout main, aside {
+        float: none;
+        width: 100%;
+    }
+
+    h2, h3, #favorites h3, #favorites li, a {
+        color: black !important;
+    }
+
+    .sprite-icon {
+        display: none;
+    }
+}
+
