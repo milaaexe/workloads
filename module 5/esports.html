@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Esports Club</title>
+    <link rel="stylesheet" href="esports.css">
+</head>
+
+<body>
+
+<header>
+    <h1>High School Esports Club</h1>
+    <p>Play, compete, and connect!</p>
+</header>
+
+<main>
+    <h2>About Our Club</h2>
+    <p>Join our esports club to compete with other students,
+       improve your gaming skills, and participate in tournaments.</p>
+
+    <table>
+        <caption>Weekly Practice Schedule</caption>
+        <tr>
+            <th scope="col">Game</th>
+            <th scope="col">Day</th>
+            <th scope="col">Time</th>
+        </tr>
+        <tr>
+            <td>Rocket League</td>
+            <td>Monday</td>
+            <td>3:00 PM</td>
+        </tr>
+        <tr>
+            <td>Valorant</td>
+            <td>Wednesday</td>
+            <td>3:00 PM</td>
+        </tr>
+        <tr>
+            <td>Super Smash Bros.</td>
+            <td>Friday</td>
+            <td>3:00 PM</td>
+        </tr>
+    </table>
+
+    <h2>Club Registration</h2>
+    <p>Complete the form below to join our club.
+       Fields marked with * are required.</p>
+
+    <form method="post">
+
+        <fieldset>
+            <legend>Student Information</legend>
+
+            <div class="form-grid">
+
+                <label for="name">Full Name: *</label>
+                <input type="text" name="name" id="name"
+                       accesskey="n" tabindex="0" required>
+
+                <label for="email">School Email: *</label>
+                <input type="email" name="email" id="email" required>
+
+                <label for="grade">Grade Level: *</label>
+                <select name="grade" id="grade" required>
+                    <option value="">Select Grade</option>
+                    <option value="9">9th Grade</option>
+                    <option value="10">10th Grade</option>
+                    <option value="11">11th Grade</option>
+                    <option value="12">12th Grade</option>
+                </select>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Gaming Information</legend>
+
+            <div class="form-grid">
+
+                <label for="gamertag">Gamertag:</label>
+                <input type="text" name="gamertag" id="gamertag">
+
+                <label for="game">Preferred Game:</label>
+                <input type="text" name="game" id="game" list="games">
+
+                <datalist id="games">
+                    <option value="Rocket League">
+                    <option value="Valorant">
+                    <option value="Super Smash Bros.">
+                    <option value="Overwatch 2">
+                    <option value="Minecraft">
+                </datalist>
+
+                <label for="hours">Weekly Gaming Hours:</label>
+                <input type="number" name="hours" id="hours"
+                       min="0" max="168">
+
+                <label for="date">Available Start Date:</label>
+                <input type="date" name="date" id="date">
+
+                <label for="comments">Why do you want to join?</label>
+                <textarea name="comments" id="comments"
+                          rows="4" cols="30"></textarea>
+
+            </div>
+        </fieldset>
+
+        <button type="submit" accesskey="s">Register</button>
+
+    </form>
+</main>
+
+<footer>
+    <p>High School Esports Club</p>
+</footer>
+
+</body>
+</html>
