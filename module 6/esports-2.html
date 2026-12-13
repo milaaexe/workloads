@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Esports Club</title>
+    <link rel="stylesheet" href="esports-2.css">
+</head>
 
+<body>
+
+<header>
+    <h1>High School Esports Club</h1>
+    <p>Play, compete, and connect!</p>
+</header>
+
+<main>
+    <h2>About Our Club</h2>
+    <p>Join our esports club to compete with other students,
+       improve your gaming skills, and participate in tournaments.</p>
+
+    <table>
+        <caption>Weekly Practice Schedule</caption>
+        <tr>
+            <th scope="col">Game</th>
+            <th scope="col">Day</th>
+            <th scope="col">Time</th>
+        </tr>
+        <tr>
+            <td>Rocket League</td>
+            <td>Monday</td>
+            <td>3:00 PM</td>
+        </tr>
+        <tr>
+            <td>Valorant</td>
+            <td>Wednesday</td>
+            <td>3:00 PM</td>
+        </tr>
+        <tr>
+            <td>Super Smash Bros.</td>
+            <td>Friday</td>
+            <td>3:00 PM</td>
+        </tr>
+    </table>
+<button type="button" onclick="showMessage()">
+    Tournament Information
+</button>
+
+<p id="clubMessage"></p>
+  <h2 id="galleryHeading">Game Gallery</h2>
+<p>Click a game to view its image and practice day.</p>
+
+<div id="gallery">
+    <a href="rocket-league.jpg" title="Rocket League - Monday">
+        <img src="rocket-league.jpg" alt="Rocket League">
+    </a>
+
+    <a href="valorant.jpg" title="Valorant - Wednesday">
+        <img src="valorant.jpg" alt="Valorant">
+    </a>
+
+    <a href="smash-bros.jpg" title="Super Smash Bros. - Friday">
+        <img src="smash-bros.jpg" alt="Super Smash Bros.">
+    </a>
+</div>
+
+<figure>
+    <img src="rocket-league.jpg" alt="Rocket League">
+    <figcaption>Rocket League - Monday</figcaption>
+</figure>
+    <h2>Club Registration</h2>
+    <p>Complete the form below to join our club.
+       Fields marked with * are required.</p>
+
+    <form method="post" onsubmit="return validateForm()" novalidate>
+
+        <fieldset>
+            <legend>Student Information</legend>
+
+            <div class="form-grid">
+
+                <label for="name">Full Name: *</label>
+                <input type="text" name="name" id="name"
+                       accesskey="n" tabindex="0" required>
+
+                <label for="email">School Email: *</label>
+                <input type="email" name="email" id="email" required>
+
+                <label for="grade">Grade Level: *</label>
+                <select name="grade" id="grade" required>
+                    <option value="">Select Grade</option>
+                    <option value="9">9th Grade</option>
+                    <option value="10">10th Grade</option>
+                    <option value="11">11th Grade</option>
+                    <option value="12">12th Grade</option>
+                </select>
+
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Gaming Information</legend>
+
+            <div class="form-grid">
+
+                <label for="gamertag">Gamertag:</label>
+                <input type="text" name="gamertag" id="gamertag">
+
+                <label for="game">Preferred Game:</label>
+                <input type="text" name="game" id="game" list="games">
+
+                <datalist id="games">
+                    <option value="Rocket League">
+                    <option value="Valorant">
+                    <option value="Super Smash Bros.">
+                    <option value="Overwatch 2">
+                    <option value="Minecraft">
+                </datalist>
+
+              <button type="button" onclick="checkGame()">
+              Check Practice Day
+              </button>
+
+<p id="gameMessage"></p>
+
+                <label for="hours">Weekly Gaming Hours:</label>
+                <input type="number" name="hours" id="hours"
+                       min="0" max="168">
+
+                <label for="date">Available Start Date:</label>
+                <input type="date" name="date" id="date">
+
+                <label for="comments">Why do you want to join?</label>
+                <textarea name="comments" id="comments"
+                          rows="4" cols="30"></textarea>
+            </div>
+        </fieldset>
+
+        <button type="submit" accesskey="s">Register</button>
+        <p id="formMessage" role="status"></p>
+    </form>
+</main>
+
+<footer>
+    <p>High School Esports Club</p>
+</footer>
+
+<!-- JavaScript insert -->
+<script>
+    alert("Welcome to the High School Esports Club!");
+
+    function showMessage() {
+        document.getElementById("clubMessage").textContent =
+            "Join our weekly practices to prepare for tournaments!";
+    }
+
+    function checkGame() {
+        var game = document.getElementById("game").value;
+        var message = document.getElementById("gameMessage");
+
+        if (game == "Rocket League") {
+            message.textContent = "Practice is Monday at 3:00 PM.";
+        } else if (game == "Valorant") {
+            message.textContent = "Practice is Wednesday at 3:00 PM.";
+        } else if (game == "Super Smash Bros.") {
+            message.textContent = "Practice is Friday at 3:00 PM.";
+        } else {
+            message.textContent = "Choose a game from the practice schedule.";
+        }
+    }
+
+    function validateForm() {
+        var name = document.getElementById("name").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var grade = document.getElementById("grade").value;
+        var message = document.getElementById("formMessage");
+
+        if (name == "" || email == "") {
+            message.textContent = "Please enter your name and email.";
+            message.style.color = "#ffaaaa";
+        } else if (!document.getElementById("email").validity.valid) {
+            message.textContent = "Please enter a valid email.";
+            message.style.color = "#ffaaaa";
+        } else if (grade == "") {
+            message.textContent = "Please select your grade level.";
+            message.style.color = "#ffaaaa";
+        } else if (!document.getElementById("hours").validity.valid) {
+            message.textContent = "Please enter valid gaming hours.";
+            message.style.color = "#ffaaaa";
+        } else {
+            message.textContent = "Registration successful!";
+            message.style.color = "#aaffbb";
+        }
+
+        return false;
+    }
+</script>
+<!-- jQuery insert-->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#gallery a').click(function() {
+            var galleryHref = $(this).attr('href');
+            var galleryAlt = $(this).attr('title');
+
+            $('figure img').attr({
+                src: galleryHref,
+                alt: galleryAlt
+            });
+
+            $('figcaption').html(galleryAlt);
+            $('#galleryHeading').css('color', '#ffffff');
+
+            return false;
+        });
+    });
+</script>
+
+</body>
+</html>
